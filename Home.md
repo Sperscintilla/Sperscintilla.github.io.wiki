@@ -1,25 +1,26 @@
-Welcome to the Sperscintilla.github.io wiki!
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>精美图片展示馆</title>
+    <title>黑曜石欢迎您</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: #333;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #0c0c0c 100%);
+            color: #c9c9c9;
+            font-family: 'Cinzel', serif;
             line-height: 1.6;
             min-height: 100vh;
             padding-bottom: 50px;
+            background-attachment: fixed;
         }
         
         .container {
@@ -31,60 +32,112 @@ Welcome to the Sperscintilla.github.io wiki!
         header {
             text-align: center;
             padding: 60px 0 30px;
+            position: relative;
         }
         
+        header::before, header::after {
+            content: "";
+            position: absolute;
+            height: 2px;
+            width: 40%;
+            background: linear-gradient(90deg, transparent, #8a0303, transparent);
+            top: 85%;
+        }
+        
+        header::before {
+            left: 0;
+        }
+        
+        header::after {
+            right: 0;
+        }
+        
+
         header h1 {
-            font-size: 3rem;
+![黑曜石](https://github.com/user-attachments/assets/ea2ba3c5-df8c-401f-b07a-e51b678723b6)
+
+            font-size: 4rem;
             margin-bottom: 15px;
-            color: #2c3e50;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            color: #8a0303;
+            text-shadow: 0 0 10px rgba(138, 3, 3, 0.7);
+            letter-spacing: 2px;
+            font-family: 'MedievalSharp', cursive;
         }
         
         header p {
             font-size: 1.2rem;
-            color: #7f8c8d;
+            color: #a5a5a5;
             max-width: 600px;
             margin: 0 auto;
+            font-style: italic;
         }
         
         .upload-section {
-            background: white;
-            border-radius: 12px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #3d0000;
+            border-radius: 8px;
             padding: 25px;
             margin: 30px auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            box-shadow: 0 0 15px rgba(138, 3, 3, 0.4);
             max-width: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-section::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 1px solid #5d0000;
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: -1;
         }
         
         .upload-section h2 {
-            color: #3498db;
+![黑曜石](https://github.com/user-attachments/assets/a3d9fd24-a128-4157-a8ee-92d35ac3cd5b)
+
+            color: #8a0303;
             margin-bottom: 20px;
             text-align: center;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
         .upload-area {
-            border: 3px dashed #3498db;
-            border-radius: 10px;
+            border: 2px dashed #5d0000;
+            border-radius: 8px;
             padding: 40px;
             text-align: center;
             margin-bottom: 20px;
             transition: all 0.3s;
             cursor: pointer;
+            background: rgba(10, 10, 10, 0.5);
         }
         
         .upload-area:hover {
-            background: #f8f9ff;
+            background: rgba(30, 30, 30, 0.7);
+            border-color: #8a0303;
         }
         
         .upload-area i {
             font-size: 50px;
-            color: #3498db;
+            color: #5d0000;
             margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover i {
+            color: #8a0303;
         }
         
         .upload-text {
             font-size: 18px;
-            color: #7f8c8d;
+            color: #a5a5a5;
         }
         
         .upload-btn {
@@ -92,17 +145,21 @@ Welcome to the Sperscintilla.github.io wiki!
             width: 200px;
             margin: 20px auto 0;
             padding: 12px;
-            background: #3498db;
-            color: white;
-            border: none;
-            border-radius: 6px;
+            background: linear-gradient(to bottom, #5d0000, #3d0000);
+            color: #d4d4d4;
+            border: 1px solid #3d0000;
+            border-radius: 4px;
             font-size: 16px;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Cinzel', serif;
         }
         
         .upload-btn:hover {
-            background: #2980b9;
+            background: linear-gradient(to bottom, #8a0303, #5d0000);
+            box-shadow: 0 0 10px rgba(138, 3, 3, 0.6);
         }
         
         .gallery {
@@ -114,89 +171,13 @@ Welcome to the Sperscintilla.github.io wiki!
         
         .gallery-item {
             position: relative;
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
             transition: transform 0.3s, box-shadow 0.3s;
             height: 250px;
+            border: 1px solid #3d0000;
         }
         
         .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
-        }
-        
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-        
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-        
-        .image-info {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(0,0,0,0.7);
-            color: white;
-            padding: 15px;
-            transform: translateY(100%);
-            transition: transform 0.3s;
-        }
-        
-        .gallery-item:hover .image-info {
-            transform: translateY(0);
-        }
-        
-        .image-title {
-            font-size: 18px;
-            margin-bottom: 5px;
-        }
-        
-        .image-desc {
-            font-size: 14px;
-            opacity: 0.8;
-        }
-        
-        footer {
-            text-align: center;
-            margin-top: 60px;
-            color: #7f8c8d;
-        }
-        
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.2rem;
-            }
-            
-            .gallery {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            }
-        }
-        
-        @media (max-width: 480px) {
-            header {
-                padding: 40px 0 20px;
-            }
-            
-            header h1 {
-                font-size: 1.8rem;
-            }
-            
-            .upload-area {
-                padding: 20px;
-            }
-            
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="conta
+            transform:
